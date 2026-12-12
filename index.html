@@ -1,0 +1,1036 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morning Light Solutions | Local Web Design &amp; IT Support</title>
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+    <meta name="description" content="Websites starting at $25, free 15-minute tech health checks, and reliable local IT support across Hesperia, the High Desert, and Crestline." />
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --primary: #0c3559; /* Matched to logo navy */
+            --primary-light: #164e80;
+            --accent: #f59e0b; /* Matched to logo sun gold */
+            --accent-hover: #d97706;
+            --text: #1e293b;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(12, 53, 89, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+            .brand img {
+                height: 46px;
+                width: auto;
+                display: block;
+                border-radius: 6px;
+            }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-weight: 600;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+
+            nav a:hover {
+                color: var(--primary);
+            }
+
+        .nav-cta {
+            background: var(--primary);
+            color: #fff !important;
+            padding: 0.55rem 1.1rem;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+            .nav-cta:hover {
+                background: var(--primary-light);
+            }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: #f8fafc;
+            color: var(--primary);
+        }
+
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .service-area {
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .service-area-image {
+            width: 100%;
+            max-width: 1400px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
+        }
+
+        .service-area-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            display: inline-block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.65);
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-shadow: none;
+            white-space: nowrap;
+        }
+
+        .areas-section {
+            background: #f1f5f9;
+        }
+
+        .areas-intro {
+            max-width: 760px;
+            margin: -1.5rem auto 2rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .areas-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .area-pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--primary);
+            font-weight: 700;
+            padding: 0.65rem 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .local-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            color: #fde047;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.35rem 0.95rem;
+            border-radius: 999px;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 2.85rem);
+            line-height: 1.2;
+            margin-bottom: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero .btn-secondary {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0c3559;
+            padding: 0.85rem 1.65rem;
+            border-radius: 8px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+            .btn-primary:hover {
+                background: var(--accent-hover);
+                color: #fff;
+            }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.85rem 1.65rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+            .btn-secondary:hover {
+                background: rgba(255, 255, 255, 0.2);
+            }
+
+        .trust-strip {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.92rem;
+            color: var(--primary);
+            font-weight: 600;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 4.5rem 1.5rem;
+            scroll-margin-top: 76px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 3rem;
+        }
+
+            .section-header h2 {
+                font-size: 2rem;
+                color: var(--primary);
+                margin-bottom: 0.75rem;
+            }
+
+            .section-header p {
+                color: var(--muted);
+                font-size: 1.05rem;
+            }
+
+        /* Grids & Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+        }
+
+            .card h3 {
+                color: var(--primary);
+                margin-bottom: 0.65rem;
+                font-size: 1.2rem;
+            }
+
+            .card p {
+                color: var(--muted);
+                font-size: 0.98rem;
+            }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #92400e;
+            margin-bottom: 0.85rem;
+        }
+
+        .tag-blue {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .featured-card {
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .project-screenshot {
+            min-height: 150px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: flex-end;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 65%, var(--accent) 100%);
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .featured-card-content {
+            padding: 1.5rem;
+        }
+
+            .card-link:hover {
+                color: var(--accent-hover);
+            }
+
+        /* Founder & Promo Poster Section */
+        .founder-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .promo-poster {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            box-shadow: 0 10px 25px rgba(12, 53, 89, 0.15);
+        }
+
+            .promo-poster img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+
+        .offer-highlights {
+            list-style: none;
+            margin: 1.25rem 0;
+            display: grid;
+            gap: 0.6rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .tech-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .pill {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Inline Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 2.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h2 {
+            color: var(--primary);
+            font-size: 1.85rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-info p {
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .reassurance-list {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+            .form-group label {
+                display: block;
+                font-weight: 600;
+                font-size: 0.9rem;
+                margin-bottom: 0.35rem;
+                color: var(--primary);
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                width: 100%;
+                padding: 0.75rem 0.9rem;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                font-family: inherit;
+                font-size: 0.98rem;
+                background: #fff;
+            }
+
+                .form-group input:focus,
+                .form-group select:focus,
+                .form-group textarea:focus {
+                    outline: none;
+                    border-color: var(--primary);
+                }
+
+        .form-note {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 0.65rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #08233c;
+            color: #cbd5e1;
+            padding: 2.5rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            .footer-brand img {
+                height: 36px;
+                width: auto;
+                background: #fff;
+                padding: 3px;
+                border-radius: 6px;
+            }
+
+        @media (max-width: 820px) {
+            .founder-wrap, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .promo-poster {
+                max-width: 360px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body id="home">
+
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="brand">
+                <img src="images/logo.jpg" alt="Morning Light Solutions Logo" />
+                <span>Morning Light Solutions</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#why-us">Why Us</a></li>
+                    <li><a href="#featured">Featured Work</a></li>
+                    <li><a href="#areas">Areas We Serve</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#founder">About</a></li>
+                    <li><a href="#contact" class="nav-cta">Free 15-Min Health Check</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="local-badge">Serving Hesperia, High Desert &amp; Crestline Mountain Communities</span>
+            <h1>Fast, Friendly, Local Web Design &amp; IT Support</h1>
+            <p>
+                Need a clean website starting at $25—or fast, plain-English help fixing Wi-Fi, printers, computers, and business software? Work directly with your local IT partner with zero call-center runaround.
+            </p>
+            <div class="hero-actions">
+                <a href="https://web.morninglightsolutions.com"
+                   style="display: inline-block; background-color: #d97706; color: #ffffff; padding: 0.85rem 1.65rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    Launch Site Builder &rarr;
+                </a>
+                <a href="#contact" class="btn-secondary">Claim Free 15-Min Tech Health Check</a>
+            </div>
+            <div class="trust-strip">
+                <span>&#10003; Websites Starting from $25</span>
+                <span>&#10003; Free 15-Min Tech Health Check</span>
+                <span>&#10003; Direct Local Support</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-area">
+        <img class="service-area-image" src="images/route66.jpg" alt="Route 66 direction signs near Crestline" />
+    </section>
+
+    <section id="areas" class="areas-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag tag-blue">Service Area</span>
+                <h2>Areas We Serve</h2>
+            </div>
+            <p class="areas-intro">
+                We proudly serve clients throughout the local communities below, and we can also work remotely with clients anywhere—not just within these areas.
+            </p>
+            <div class="areas-grid" aria-label="Areas served">
+                <span class="area-pill">Crestline</span>
+                <span class="area-pill">Lake Arrowhead</span>
+                <span class="area-pill">Running Springs</span>
+                <span class="area-pill">Blue Jay</span>
+                <span class="area-pill">Twin Peaks</span>
+                <span class="area-pill">Hesperia</span>
+                <span class="area-pill">Victorville</span>
+                <span class="area-pill">Apple Valley</span>
+                <span class="area-pill">San Bernardino</span>
+                <span class="area-pill">Yucaipa</span>
+                <span class="area-pill">Beaumont</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured">
+        <div class="container">
+            <div class="section-header">
+                <span class="tag">Featured Work</span>
+                <h2>Websites Built for Real Businesses</h2>
+                <p>Explore a few of the websites, portals, and demos created for local businesses and community projects.</p>
+            </div>
+            <div class="grid-3">
+                <article class="card featured-card">
+                    <div class="project-screenshot">Morning Light Solutions</div>
+                    <div class="featured-card-content">
+                        <h3>Morning Light Solutions Website</h3>
+                        <p>A clear, mobile-friendly home base that brings web design, IT support, pricing, and contact options together in one place.</p>
+                        <a href="#home" class="card-link">View Website &rarr;</a>
+                    </div>
+                </article>
+                <article class="card featured-card">
+                    <div class="project-screenshot">Mountain Dash</div>
+                    <div class="featured-card-content">
+                        <h3>Mountain Dash</h3>
+                        <p>A community platform that helps Crestline and mountain residents find local events, announcements, and resources.</p>
+                        <a href="https://mountaindash.morninglightsolutions.com" class="card-link">Visit Mountain Dash &rarr;</a>
+                    </div>
+                </article>
+                <article class="card featured-card">
+                    <div class="project-screenshot">Client Portal</div>
+                    <div class="featured-card-content">
+                        <h3>Client Portal</h3>
+                        <p>A focused client web application designed to make information easy to find and simple to use on any device.</p>
+                        <a href="/detail-view" class="card-link">View Client Portal &rarr;</a>
+                    </div>
+                </article>
+                <article class="card featured-card">
+                    <div class="project-screenshot">Contractor Demo Site</div>
+                    <div class="featured-card-content">
+                        <h3>Contractor Demo Site</h3>
+                        <p>A practical local-service layout that highlights services, builds trust, and gives customers a direct path to contact the business.</p>
+                        <a href="/example-1" class="card-link">Preview Contractor Site &rarr;</a>
+                    </div>
+                </article>
+                <article class="card featured-card">
+                    <div class="project-screenshot">Local Storefront</div>
+                    <div class="featured-card-content">
+                        <h3>Local Storefront Demo</h3>
+                        <p>A storefront and booking experience designed for shops, cafés, and appointment-based businesses.</p>
+                        <a href="/example-2" class="card-link">Preview Storefront &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Local Businesses Choose Morning Light Solutions</h2>
+                <p>Practical technology built around what small businesses and neighbors actually need.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Websites Built to Win Trust</h3>
+                    <p>Clean, mobile-friendly sites starting at $25 so local customers can find your hours, see your work, and contact you in seconds on any phone or computer.</p>
+                </div>
+                <div class="card">
+                    <h3>Plain-English IT Support</h3>
+                    <p>From Wi-Fi dropouts and printer headaches to Microsoft 365 setup, you get honest answers and fast fixes without being stuck on hold.</p>
+                </div>
+                <div class="card">
+                    <h3>Local Accountability</h3>
+                    <p>You work directly with founder Amanda right here in the High Desert and mountain communities—from your first question through launch and ongoing support.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" style="background: #f1f5f9;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore Our Network &amp; Live Projects</h2>
+                <p>Websites, community platforms, and IT tools built and hosted by Morning Light Solutions.</p>
+            </div>
+
+            <!-- Featured Platforms -->
+            <div class="grid-2" style="margin-bottom: 1.75rem;">
+                <div class="card">
+                    <span class="tag">Live Community Platform</span>
+                    <h3>Mountain Dash — Local Community Board</h3>
+                    <p>A dedicated community board built for Crestline and mountain residents to share local events, announcements, and resources without getting buried in social media feeds.</p>
+                    <a href="https://mountaindash.morninglightsolutions.com" class="card-link">Visit Mountain Dash &rarr;</a>
+                </div>
+                <div class="card">
+                    <span class="tag tag-blue">Websites From $25</span>
+                    <h3>Small-Business Site Builder</h3>
+                    <p>Testing an idea or launching a new local venture? Spin up a clean, mobile-ready starter website hosted on Morning Light Solutions infrastructure.</p>
+                    <div style="margin-top: 1.15rem;">
+                        <a href="https://web.morninglightsolutions.com"
+                           style="display: inline-block; background-color: #d97706; color: #ffffff; padding: 0.75rem 1.4rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                            Launch Site Builder &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Tools, Client Sites & Live Demos -->
+            <div class="grid-3">
+                <div class="card">
+                    <span class="tag tag-blue">IT Operations</span>
+                    <h3>Systems Dashboard</h3>
+                    <p>Internal IT monitoring, system status dashboards, and administrative tools.</p>
+                    <a href="/systems" class="card-link">Open Systems &rarr;</a>
+                </div>
+                <div class="card">
+                    <span class="tag tag-blue">IT Certification Hub</span>
+                    <h3>CompTIA Study &amp; Training</h3>
+                    <p>Curated CompTIA study guides, practice resources, and IT fundamentals.</p>
+                    <a href="/comptia" class="card-link">Explore CompTIA Hub &rarr;</a>
+                </div>
+                <div class="card">
+                    <span class="tag tag-blue">Web App</span>
+                    <h3>Rental Listings Portal</h3>
+                    <p>Property and equipment rental listings platform built with responsive search.</p>
+                    <a href="/rental" class="card-link">View Rental Portal &rarr;</a>
+                </div>
+                <div class="card">
+                    <span class="tag">Client Build</span>
+                    <h3>Detail View</h3>
+                    <p>Custom client web application designed for clean mobile and desktop viewing.</p>
+                    <a href="/detail-view" class="card-link">Visit Client Site &rarr;</a>
+                </div>
+                <div class="card">
+                    <span class="tag">Live Template</span>
+                    <h3>Local Service Business Demo</h3>
+                    <p>Sample layout showing how a local contractor or repair shop looks online.</p>
+                    <a href="/example-1" class="card-link">Preview Demo &rarr;</a>
+                </div>
+                <div class="card">
+                    <span class="tag">Live Template</span>
+                    <h3>Local Storefront &amp; Booking Demo</h3>
+                    <p>Sample layout designed for retail shops, cafes, and appointment-based businesses.</p>
+                    <a href="/example-2" class="card-link">Preview Demo &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>What We Do</h2>
+                <p>End-to-end web development and technical support tailored to your goals and budget.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Website Development</h3>
+                    <p>Custom, responsive websites built for speed, search visibility, and easy maintenance—from $25 starter sites to full custom business builds.</p>
+                </div>
+                <div class="card">
+                    <h3>IT Support &amp; Troubleshooting</h3>
+                    <p>Hands-on troubleshooting for Wi-Fi, printers, computers, and Microsoft 365 to keep your home office or storefront running smoothly.</p>
+                </div>
+                <div class="card">
+                    <h3>Cloud &amp; Business Systems</h3>
+                    <p>Microsoft Azure hosting, SQL Server databases, Power BI reporting dashboards, and Jira/Kanban workflow setup for growing teams.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" style="background: #f1f5f9;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Professional Services</h2>
+                <p>High-performance web solutions and custom business applications starting as low as $25.</p>
+            </div>
+            <div class="card" style="margin-bottom: 1.75rem; background: #fffbeb; border-color: #fbbf24;">
+                <span class="tag">Limited-Time Special</span>
+                <p><strong>Sign up for a 12-month Managed Plan before March 2027</strong> and get the onboarding fee waived—a $500–$1,500 value—and your first month at 50% off.</p>
+            </div>
+
+            <div class="section-header" style="margin-bottom: 1.5rem;">
+                <h2>Website Building &amp; Web Apps</h2>
+                <p>Business launch solutions for businesses of every size.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="tag">Tier 1</span>
+                    <h3>Landing Page Starter</h3>
+                    <p><strong>From $25 / project</strong></p>
+                    <p>For micro-businesses, portfolios, and quick campaigns.</p>
+                    <ul class="offer-highlights">
+                        <li>&#10003; Responsive single-page layout</li>
+                        <li>&#10003; Contact form integration</li>
+                        <li>&#10003; Basic SEO setup</li>
+                        <li>&#10003; Fast Tailwind CSS styling</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <span class="tag">Tier 2 · Popular Value</span>
+                    <h3>Business Website</h3>
+                    <p><strong>$150–$400 / project</strong></p>
+                    <p>For growing local shops, restaurants, and service providers.</p>
+                    <ul class="offer-highlights">
+                        <li>&#10003; Multi-page professional site</li>
+                        <li>&#10003; Mobile-optimized design</li>
+                        <li>&#10003; CMS integration for easy updates</li>
+                        <li>&#10003; Social media and map embeds</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <span class="tag">Tier 3</span>
+                    <h3>Custom Business Web App</h3>
+                    <p><strong>$500+ / app</strong></p>
+                    <p>For startups and firms needing specialized dashboards or tools.</p>
+                    <ul class="offer-highlights">
+                        <li>&#10003; Custom dashboards and portals</li>
+                        <li>&#10003; Database architecture and API integration</li>
+                        <li>&#10003; User authentication and roles</li>
+                        <li>&#10003; Scalable cloud deployment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin: 3.5rem auto 1.5rem;">
+                <h2>Managed Service Packages</h2>
+                <p>Predictable monthly IT costs for businesses with 10 or more employees.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="tag">Package A</span>
+                    <h3>The “Hesperia Starter”</h3>
+                    <p><strong>$75–$100 / user / month</strong></p>
+                    <p>For small retail, local shops, or professional services.</p>
+                    <ul class="offer-highlights">
+                        <li>&#10003; 24/7 remote monitoring and patching</li>
+                        <li>&#10003; Basic antivirus and anti-malware</li>
+                        <li>&#10003; Remote help desk, Monday–Friday, 8am–5pm</li>
+                        <li>&#10003; Monthly health report</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <span class="tag">Package B · Most Popular</span>
+                    <h3>The “High Desert Growth”</h3>
+                    <p><strong>$125–$175 / user / month</strong></p>
+                    <p>For growing medical offices and mid-sized businesses.</p>
+                    <ul class="offer-highlights">
+                        <li>&#10003; Everything in Starter, plus:</li>
+                        <li>&#10003; Advanced cybersecurity with MDR</li>
+                        <li>&#10003; Unlimited remote support for staff</li>
+                        <li>&#10003; Daily cloud backup management</li>
+                        <li>&#10003; Quarterly strategy meetings</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <span class="tag">Package C</span>
+                    <h3>The “Logistics Pro”</h3>
+                    <p><strong>$200–$250 / user / month</strong></p>
+                    <p>For warehouses, trucking, and 24/7 operations.</p>
+                    <ul class="offer-highlights">
+                        <li>&#10003; Everything in Growth, plus:</li>
+                        <li>&#10003; 24/7 emergency support</li>
+                        <li>&#10003; Wi-Fi mesh and scanning support</li>
+                        <li>&#10003; HIPAA and compliance management</li>
+                        <li>&#10003; Scheduled on-site support check-ins</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1.75rem;">
+                <div class="card">
+                    <span class="tag tag-blue">Specialized Support</span>
+                    <h3>Education Managed Services</h3>
+                    <p><strong>Available via monthly subscription</strong></p>
+                    <p>Comprehensive IT frameworks for school environments, classroom infrastructure, and administration systems.</p>
+                    <ul class="offer-highlights">
+                        <li>&#10003; 1-to-1 mobile device or computer environments for Apple, Chrome, Windows, Android, and Linux</li>
+                        <li>&#10003; BYOD and school technology support</li>
+                        <li>&#10003; Mobile Device Management and security</li>
+                        <li>&#10003; Google Classroom management</li>
+                        <li>&#10003; Google GSuite LDAP administration</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <span class="tag tag-blue">Hourly &amp; Project Rates</span>
+                    <h3>The “Break-Fix” Model</h3>
+                    <p>Best for very small businesses with fewer than five employees or standalone, one-time deployments.</p>
+                    <ul class="offer-highlights">
+                        <li><strong>Standard rate:</strong> $80–$175 / hour</li>
+                        <li><strong>Emergency / after-hours:</strong> $225 / hour, 2-hour minimum</li>
+                        <li><strong>New office or warehouse setup:</strong> $1,500–$3,000</li>
+                        <li><strong>Cloud migration:</strong> $150 / user</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="founder" style="background: #f1f5f9;">
+        <div class="container">
+            <div class="founder-wrap">
+                <div class="promo-poster">
+                    <img src="images/Ad%20pic.jpg" alt="Morning Light Solutions - Your Local High Desert IT Hero" />
+                </div>
+                <div>
+                    <span class="tag">Your Local IT Hero</span>
+                    <h2 style="color: var(--primary); margin-bottom: 0.75rem;">Hi, I’m Amanda — Founder of Morning Light Solutions</h2>
+                    <p style="color: var(--muted); margin-bottom: 1rem;">
+                        I started Morning Light Solutions to give local small businesses and neighbors in Hesperia, the High Desert, and Crestline direct access to dependable web development and IT help—without sitting on hold with a 1-800 tech line.
+                    </p>
+                    <p style="color: var(--muted);">
+                        With hands-on experience across Microsoft Azure, ASP.NET Core, SQL databases, and everyday office hardware, I solve real-world tech problems clearly and affordably.
+                    </p>
+                    <ul class="offer-highlights">
+                        <li>&#10003; Starter websites available from $25</li>
+                        <li>&#10003; Free 15-Minute Tech Health Check for local businesses</li>
+                    </ul>
+                    <div class="tech-pills">
+                        <span class="pill">Microsoft Azure</span>
+                        <span class="pill">ASP.NET Core MVC</span>
+                        <span class="pill">SQL Server</span>
+                        <span class="pill">Microsoft 365</span>
+                        <span class="pill">Power BI</span>
+                        <span class="pill">Jira &amp; Kanban</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="tag">Get in Touch</span>
+                    <h2>Book Your Free 15-Min Tech Health Check</h2>
+                    <p>
+                        Need a $25 starter site or fast help with a tech headache? Send a quick note below—I’ll reply within 1 business day with straightforward answers and zero obligation.
+                    </p>
+                    <ul class="reassurance-list">
+                        <li>&#10003; Free 15-minute local tech health check</li>
+                        <li>&#10003; Clear, upfront pricing before any work starts</li>
+                        <li>&#10003; Serving Hesperia, High Desert &amp; Crestline</li>
+                    </ul>
+                </div>
+
+                <form id="contact-form" action="https://api.web3forms.com/submit" method="post">
+                    <input type="hidden" name="access_key" value="658c75e4-1038-4170-9575-14983a89b0b1" />
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Quick summary</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell me a little about what you're looking for..." required></textarea>
+                    </div>
+                    <button id="contact-submit" type="submit" class="btn-primary" style="width: 100%;">Send Message to Amanda</button>
+                    <p id="contact-feedback" class="form-note" role="status" aria-live="polite"></p>
+                    <p class="form-note">Your details stay private—never shared or added to spam lists.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="images/logo.jpg" alt="Morning Light Solutions Logo" />
+                <div>
+                    <strong style="color: #fff;">Morning Light Solutions</strong><br />
+                    Serving Hesperia, the High Desert &amp; Crestline, CA
+                </div>
+            </div>
+            <div>
+                Call today: <a href="tel:+19512163277">(951) 216-3277</a> &bull;
+                Email: <a href="mailto:techsupport@morninglightsolutions.com">techsupport@morninglightsolutions.com</a><br />
+                &copy; 2026 Morning Light Solutions. All Rights Reserved.<br />
+                2 Samuel 23:4
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const contactForm = document.getElementById("contact-form");
+        const contactSubmit = document.getElementById("contact-submit");
+        const contactFeedback = document.getElementById("contact-feedback");
+
+        contactForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            contactSubmit.disabled = true;
+            contactFeedback.textContent = "Sending your message...";
+
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: "POST",
+                    body: new FormData(contactForm),
+                    headers: { Accept: "application/json" }
+                });
+                const result = await response.json();
+
+                if (!response.ok || result.success !== true) {
+                    contactFeedback.textContent =
+                        result.message || "Your message could not be sent. Please try again or call (951) 216-3277.";
+                    return;
+                }
+
+                contactForm.reset();
+                contactFeedback.textContent = "Thanks! Your message has been sent.";
+            } catch {
+                contactFeedback.textContent =
+                    "Could not reach the form service. Please try again or call (951) 216-3277.";
+            } finally {
+                contactSubmit.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
