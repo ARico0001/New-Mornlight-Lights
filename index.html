@@ -526,6 +526,28 @@
                 border-radius: 6px;
             }
 
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            margin-top: 0.75rem;
+            border-radius: 50%;
+            background: #1877f2;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .social-link:hover {
+            background: #0d65d9;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
         @media (max-width: 820px) {
             .founder-wrap, .contact-grid {
                 grid-template-columns: 1fr;
@@ -565,6 +587,7 @@
         <div class="hero-inner">
             <span class="local-badge">Serving Hesperia, High Desert &amp; Crestline Mountain Communities</span>
             <h1>Fast, Friendly, Local Web Design &amp; IT Support</h1>
+            <p>Helping small businesses and individuals build professional websites, solve technology problems, and stay connected with reliable local support.</p>
             <p>
                 Need a clean website starting at $25—or fast, plain-English help fixing Wi-Fi, printers, computers, and business software? Work directly with your local IT partner with zero call-center runaround.
             </p>
@@ -992,7 +1015,8 @@
                 Call today: <a href="tel:+19512163277">(951) 216-3277</a> &bull;
                 Email: <a href="mailto:techsupport@morninglightsolutions.com">techsupport@morninglightsolutions.com</a><br />
                 &copy; 2026 Morning Light Solutions. All Rights Reserved.<br />
-                2 Samuel 23:4
+                    2 Samuel 23:4<br />
+                    <a class="social-link" href="https://www.facebook.com/profile.php?id=100064129816301" target="_blank" rel="noopener noreferrer" aria-label="Visit Morning Light Solutions on Facebook">f</a>
             </div>
         </div>
     </footer>
